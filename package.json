@@ -1,0 +1,26 @@
+{
+  "name": "com.ontechnologyco.script-guard",
+  "version": "1.0.0",
+  "displayName": "Unity ScriptGuard & Build Hygiene",
+  "description": "Zero-overhead EditorWindow & CI preflight linter for Unity 6: catches Update() GC/Find hotspots, Unity 6 deprecated APIs, missing prefab scripts, and hardcoded API keys.",
+  "unity": "2022.3",
+  "keywords": [
+    "unity",
+    "unity6",
+    "linter",
+    "performance",
+    "gc-alloc",
+    "editor-tool",
+    "security",
+    "preflight"
+  ],
+  "author": {
+    "name": "OnTechnologyCo",
+    "url": "https://ontechnologyco.github.io/unity-script-guard/"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/OnTechnologyCo/unity-script-guard.git"
+  }
+}

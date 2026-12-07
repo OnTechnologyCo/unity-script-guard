@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unity ScriptGuard &amp; Build Hygiene — Unity 6 C# &amp; Prefab Preflight Auditor</title>
+  <meta name="description" content="Audit Unity 6 C# scripts and .prefab YAML locally for Update() GC hotspots, deprecated linearVelocity/FindFirstObjectByType APIs, missing scripts, and hardcoded API keys." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="badge-row">
+        <span class="badge">Unity 6 / 2022.3 LTS UPM Package</span>
+        <span class="badge badge-green">Editor-Only .asmdef (Zero Runtime Cost)</span>
+        <span class="badge">8 Performance &amp; Security Rules</span>
+      </div>
+      <h1>Unity ScriptGuard &amp; Build Hygiene</h1>
+      <p class="subtitle">
+        Catch <code>Update()</code> GC &amp; <code>Find()</code> hotspots, Unity 6 API deprecations (<code>linearVelocity</code>, <code>FindFirstObjectByType</code>), missing <code>.prefab</code> scripts, and hardcoded API keys locally before building.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/OnTechnologyCo/unity-script-guard/releases/latest" target="_blank" rel="noopener">Download v1.0.0 (.zip)</a>
+        <a class="btn btn-secondary" href="https://github.com/OnTechnologyCo/unity-script-guard" target="_blank" rel="noopener">Install via UPM Git URL</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="tabs">
+        <button class="tab active" data-tab="cs" type="button">1. Unity 6 C# Script Auditor</button>
+        <button class="tab" data-tab="prefab" type="button">2. .prefab / .unity Missing Script Check</button>
+      </div>
+
+      <div class="panel-grid">
+        <div>
+          <label class="label" for="codeInput" id="inputLabel">Paste Unity C# MonoBehaviour (.cs)</label>
+          <textarea id="codeInput" rows="15" spellcheck="false"></textarea>
+          <div class="controls">
+            <button id="scanBtn" class="btn btn-primary" type="button">Run Unity 6 Preflight</button>
+            <button id="riskyBtn" class="btn btn-secondary" type="button">Load Risky Sample</button>
+            <button id="cleanBtn" class="btn btn-secondary" type="button">Load Clean Unity 6 Sample</button>
+          </div>
+        </div>
+        <div>
+          <div class="label">Live Local Audit Result (Zero Network Calls)</div>
+          <div id="scoreBanner" class="score-banner">Ready</div>
+          <ul id="findingsList" class="findings"></ul>
+          <pre id="rawOutput" class="code-box"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-3">
+      <article class="card">
+        <h3>1-Click UPM Install</h3>
+        <p>Add <code>https://github.com/OnTechnologyCo/unity-script-guard.git</code> in Unity Package Manager and open <strong>Tools &gt; OnTechnologyCo &gt; ScriptGuard Preflight</strong>.</p>
+      </article>
+      <article class="card">
+        <h3>Headless CI Scanner</h3>
+        <p>Run <code>python cli/unity_guard.py Assets/</code> in GitHub Actions without needing a Unity Editor license.</p>
+      </article>
+      <article class="card">
+        <h3>More OnTechnologyCo GameDev Tools</h3>
+        <ul class="links-list">
+          <li><a href="https://ontechnologyco.github.io/godot-scene-doctor/" target="_blank" rel="noopener">Godot 4 AI-Guard &amp; SceneDoctor</a></li>
+          <li><a href="https://ontechnologyco.github.io/blender-scenelint-guard/" target="_blank" rel="noopener">Blender SceneLint Guard</a></li>
+          <li><a href="https://ontechnologyco.github.io/roblox-luausec-guard/" target="_blank" rel="noopener">Roblox LuauSec Guard</a></li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>&copy; 2026 OnTechnologyCo &middot; Unity ScriptGuard &amp; Build Hygiene</span>
+    </div>
+  </footer>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
